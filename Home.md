@@ -1,0 +1,16 @@
+# Introduction
+Are you tired of importing your benchmark results into some spreadsheet software to do to calculations with the data? Confused by the zillions of output files gathered from various benchmarks on different platforms? Bored of going through the same hassle again and again to create meaningful plots from your data? No way for simple and secure collaboration when gahering and analysing performance data? Then perfbase is for you.
+
+Achieving correctness and/or the desired performance with application software, middleware or operating system components is an important, but complex task. A high-dimensional parameter space has to be considered when running the correctness tests. For performance tests, it has to be reduced to a small number of core parameters, which influence the performance most significantly. In either case, a large number of test runs is necessary to determine if a software works correctly, or how the best performance can be achieved. Keeping track of such experiments and their results(!) to derive the correct conclusions is a major task.
+
+'perfbase' is a set of front end tools using a PostgreSQL database as backend, which together form a system for the management and analysis of the output of tests and experiments. In this context, an experiment is an execution of an application or library on a computer system. The output of such an experiment are one or more text files containing information on the execution of the application. This output is the input for 'perfbase' which extracts specified information to store it in the database and make it available for management and analysis purposes in a consistent, fast and flexible manner over a long period of time. 'perfbase' explicitely supports multi-user usage with a role-based permission scheme.
+
+# Documentation
+There are a [[number of documents|documentation]] that provide a good overview of perfbase's concepts and usage.
+
+# History, Contributors & Credit
+perfbase was originally designed by [Joachim Worringen](https://www.linkedin.com/in/worringen) when he worked at the NEC Computer & Communications Research Labs (closed down by end of 2009, thus no link). Back in 2004, he worked on a high-performance parallel file system. I/O benchmarks are affected by "volatility" in benchmark results to a high degree, which made it hard to assess the performance with confidence when using manual (read: spreadsheet based) data analysis. Moreover, I/O benchmarks typically need a lot of time for execution, and thus automating the whole process was critical for effective testing. This lead to the initial development of perfbase as an internal tool.
+
+NEC allowed to make the software available under GPL, and a paper on perfbase was published on the [IEEE Cluster 2005 conference](http://www.ieee.org/conferences_events/conferences/conferencedetails/index.html?Conf_ID=10696), and received the rating "outstanding paper".
+
+From then, Joachim took the software with him, first to [Dolphin ICS](http://www.dolphinics.com), then to [SSW-Trading](http://www.ssw-trading.com). At SSW, Nico Weh contributed to the software by parallelizing the queries.
